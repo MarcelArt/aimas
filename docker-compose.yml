@@ -1,0 +1,19 @@
+# docker compose down && docker compose up -d
+services:
+  aimas:
+    image: marcelaritonang/aimas:latest
+    pull_policy: always
+    container_name: aimas
+    ports:
+      - 8080:8080
+    env_file:
+      - .env
+    restart: always
+    networks:
+      - internet
+
+networks:
+  internet:
+    name: internet
+    external: true
+      
